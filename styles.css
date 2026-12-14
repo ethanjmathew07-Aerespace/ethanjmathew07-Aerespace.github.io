@@ -1591,3 +1591,86 @@ h4 {
     transition: none;
   }
 }
+
+.critter-project {
+  margin-top: 1rem;
+  min-width: 0;
+}
+
+.critter-lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.critter-gallery,
+.critter-systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.critter-three,
+.critter-systems {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.critter-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.critter-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  background: #13171c;
+}
+
+.critter-figure figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.critter-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.critter-link {
+  color: var(--accent-soft, #a4eaff);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.critter-subsection {
+  border-top: 1px solid var(--line, rgba(255, 255, 255, 0.16));
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.critter-subsection h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 780px) {
+  .critter-lead,
+  .critter-systems {
+    grid-template-columns: 1fr;
+  }
+
+  .critter-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 530px) {
+  .critter-gallery {
+    grid-template-columns: 1fr;
+  }
+}

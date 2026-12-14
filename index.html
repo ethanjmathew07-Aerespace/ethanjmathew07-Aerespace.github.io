@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Megrim&amp;family=Rajdhani:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20260925-metallic" />
+    <link rel="stylesheet" href="styles.css?v=20261214-critter" />
   </head>
   <body>
     <div class="page-shell">
@@ -379,10 +379,10 @@
           </div>
         </section>
 
-        <section id="hardware" class="content-section reveal">
+        <section id="hardware" class="content-section">
           <div class="section-heading">
             <p class="eyebrow">Hardware Engineering</p>
-            <h2>Wind tunnel development built around integration, testing, and flow insight.</h2>
+            <h2>Hardware integration across robotics and wind tunnel testing.</h2>
           </div>
 
           <div class="hardware-layout">
@@ -488,9 +488,60 @@
               </p>
             </article>
           </div>
+
+          <article id="critter-hardware" class="critter-project panel panel-large">
+            <div class="critter-lead">
+              <div>
+                <div class="section-heading section-heading-tight">
+                  <p class="eyebrow">MAE 1351 · Team 24</p>
+                  <h3>Critter | Autonomous Marker Transfer</h3>
+                </div>
+                <p>My teammate and I built Critter to pick up three upright highlighters and carry them around an obstacle after a single button press. We shared the fabrication, assembly, wiring, and carpet testing.</p>
+                <p>At the showcase, Critter cleared the obstacle without touching it and left two markers upright within 30 seconds. The third started slightly misaligned and fell on release. The project earned full marks and extra credit.</p>
+                <a class="critter-link" href="#critter-cad">Explore the SolidWorks design and analysis</a>
+              </div>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/carrying-markers.webp" width="1320" height="612" loading="lazy"
+                  decoding="async" alt="Critter gripping green, orange, and yellow highlighters on carpet" />
+                <figcaption>Autonomous test run carrying all three markers upright.</figcaption>
+              </figure>
+            </div>
+
+            <div class="critter-systems hardware-cards">
+                <article class="hardware-card">
+                  <h4>Drivetrain and gripper</h4>
+                  <p>Two encoder gearmotors independently drive 85 mm rubber wheels through brass hubs. A rear swivel caster supports the 6061 aluminum chassis. A micro servo, threaded pushrod, and common aluminum linkage turn three pivot fingers together. Neoprene pads add grip at the marker pockets.</p>
+                </article>
+<article class="hardware-card">
+                  <h4>Arduino Uno R3 and circuits</h4>
+                  <p>The Uno R3 reads the start button and wheel encoder signals. Two BTS7960 H-bridge drivers switch current to the motors for PWM speed control and forward or reverse motion. A 2S LiPo supplies the motor circuit, and a Hobbywing UBEC regulates servo power. Shared ground gives the power and control circuits a common signal reference.</p>
+                </article>
+<article class="hardware-card">
+                  <h4>Firmware and testing</h4>
+                  <p>We used the Arduino IDE and Servo library to command the clamp and sequence the run. We calibrated the wheel encoders on carpet for straight travel and repeatable 90° turns. A slow reverse of about an inch before release helped bring the dragged markers back upright.</p>
+                </article>
+            </div>
+            <div class="critter-gallery critter-three">
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/prototype.webp" width="969" height="655" loading="lazy"
+                  decoding="async" alt="Completed robot with an aluminum base, blue gripper and installed control electronics" />
+                <figcaption>Completed prototype with the controller, drivers, and fixed-height gripper installed.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/front-view.webp" width="969" height="655" loading="lazy"
+                  decoding="async" alt="Low front view of the blue three-pocket gripper and wheel assemblies" />
+                <figcaption>Front view of the gripper, pivot fingers, and linkage.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/fabrication.webp" width="969" height="683" loading="lazy"
+                  decoding="async" alt="Aluminum plate clamped to a work surface before drilling" />
+                <figcaption>Clamping the aluminum base plate and laying out the mounting holes.</figcaption>
+              </figure>
+            </div>
+          </article>
         </section>
 
-        <section id="cad" class="content-section reveal">
+        <section id="cad" class="content-section">
           <div class="section-heading">
             <p class="eyebrow">CAD Skill Evaluation</p>
             <h2>Mechanical design skills for modeling, prototyping, and manufacturing prep.</h2>
@@ -579,6 +630,109 @@
               </figure>
             </div>
           </div>
+
+          <article id="critter-cad" class="critter-project panel panel-large">
+            <div class="section-heading section-heading-tight">
+              <p class="eyebrow">MAE 1351 · SolidWorks</p>
+              <h3>Critter | Design, Simulation, and Drawings</h3>
+            </div>
+            <p>My teammate and I modeled the gripper body, fingers, adjustable pad holders, front bracket, motor clamps, and battery tray in SolidWorks. After the first prints, we changed the pad holders so they adjusted in the right direction and revised the motor clamps to grip the motor bodies.</p>
+            <p>The early assembly used a servo-driven lift with guide rods. Once the rules allowed a route around the bar, we removed the lift and mounted the front bracket directly to the chassis. The fixed-height design reduced weight and simplified the gripper assembly.</p>
+            <a class="critter-link" href="#critter-hardware">See the built robot and electronics</a>
+            <div class="critter-gallery">
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/render-open.webp" width="919" height="490" loading="lazy"
+                  decoding="async" alt="SolidWorks rendering of the early Critter assembly with gripper fingers open" />
+                <figcaption>Early assembly render with the fingers open.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/render-closed.webp" width="919" height="490" loading="lazy"
+                  decoding="async" alt="SolidWorks rendering of the early Critter assembly with the fingers closed around three markers" />
+                <figcaption>Early assembly render with the fingers closed on three markers at 3-inch spacing.</figcaption>
+              </figure>
+            </div>
+
+            <div class="critter-subsection">
+              <h4>Printed parts and fit</h4>
+              <div class="critter-gallery">
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/printed-parts.webp" width="969" height="683" loading="lazy"
+                  decoding="async" alt="Blue and black 3D-printed parts arranged on the workbench" />
+                <figcaption>Fabricated components from the team’s SolidWorks models.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/print-set.webp" width="1300" height="1912" loading="lazy"
+                  decoding="async" alt="Ten labeled SolidWorks part renders from the reduced print set" />
+                <figcaption>Print-set overview from the design process, including the earlier lift frame and tie bar.</figcaption>
+              </figure>
+              </div>
+            </div>
+
+            <div class="critter-subsection">
+              <h4>Motion study and static analysis</h4>
+              <p>The animation shows the gripper open at 2 seconds and closed at 4 seconds. In the static study, we modeled the gripper body as PLA, fixed the four bracket mounting holes, and applied an assumed 5 N at each pocket (15 N total).</p>
+              <p>The model predicted a peak von Mises stress of <strong>0.79 MPa</strong> near a mounting hole and a maximum displacement of <strong>0.016 mm</strong> at an outer pivot ear. The stress distribution suggested a thinner backplate could save print time while retaining material around the bolt holes. Printed layer strength would need to be checked separately.</p>
+              <div class="critter-gallery">
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/motion-open.webp" width="1320" height="743" loading="lazy"
+                  decoding="async" alt="SolidWorks motion study at 2 seconds showing the gripper open" />
+                <figcaption>Motion study at 2 s. Fingers open.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/motion-closed.webp" width="1320" height="741" loading="lazy"
+                  decoding="async" alt="SolidWorks motion study at 4 seconds showing the gripper closed" />
+                <figcaption>Motion study at 4 s. The common linkage closes all three fingers.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/stress.webp" width="1179" height="550" loading="lazy"
+                  decoding="async" alt="SolidWorks von Mises stress contour for the gripper body, with a color scale" />
+                <figcaption>Von Mises stress under the assumed load. Peak 0.79 MPa.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/displacement.webp" width="1179" height="547" loading="lazy"
+                  decoding="async" alt="SolidWorks displacement contour for the gripper body, with a color scale" />
+                <figcaption>Displacement under the same load. Maximum 0.016 mm.</figcaption>
+              </figure>
+              </div>
+            </div>
+
+            <div class="critter-subsection">
+              <h4>Engineering drawing package</h4>
+              <p>The SolidWorks package documents the assembly and bill of materials, dimensioned part views, and feature and tolerance details for the gripper body and carriage bracket.</p>
+              <div class="critter-gallery">
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/assembly-bom.webp" width="1810" height="1280" loading="lazy"
+                  decoding="async" alt="SolidWorks assembly drawing with balloon callouts and a bill of materials" />
+                <figcaption>Assembly drawing and bill of materials.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/gripper-drawing.webp" width="1810" height="1282" loading="lazy"
+                  decoding="async" alt="Dimensioned gripper body engineering drawing with multiple views" />
+                <figcaption>Gripper body drawing.</figcaption>
+              </figure>
+                <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/bracket-drawing.webp" width="1810" height="1282" loading="lazy"
+                  decoding="async" alt="Dimensioned carriage bracket engineering drawing with multiple views" />
+                <figcaption>Carriage bracket drawing.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/assembly-views.webp" width="1809" height="1279" loading="lazy"
+                  decoding="async" alt="Orthographic and isometric SolidWorks views of the Critter assembly" />
+                <figcaption>Orthographic and isometric assembly views.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/gripper-detail.webp" width="1810" height="1279" loading="lazy"
+                  decoding="async" alt="SolidWorks drawing sheet with gripper body feature dimensions and detail views" />
+                <figcaption>Gripper body feature dimensions and detail views.</figcaption>
+              </figure>
+              <figure class="gallery-card panel critter-figure">
+                <img src="assets/critter/bracket-detail.webp" width="1810" height="1279" loading="lazy"
+                  decoding="async" alt="SolidWorks drawing sheet with carriage bracket feature dimensions and detail views" />
+                <figcaption>Carriage bracket feature dimensions and detail views.</figcaption>
+              </figure>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section id="contact" class="content-section reveal">
